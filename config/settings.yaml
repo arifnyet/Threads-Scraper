@@ -45,6 +45,6 @@ playwright_headless: false
 playwright_user_data_dir: "data/playwright-profile"  # e.g. "data/playwright-profile" (set headless=false to login interactively)
 # Default usernames used if none provided via CLI
 usernames:
-  - suducookie
+  - infinityseoulkorean
 # Optional cookie (can also be set via .env as THREADS_COOKIE)
 cookie: ""
