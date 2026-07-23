@@ -6,15 +6,17 @@ from pathlib import Path
 from typing import List, Dict, Any
 import yaml
 from dotenv import load_dotenv
+#from threads_scraper import ThreadsScraper
+
 # Local imports
-from scraper.threads_scraper import ThreadsScraper
-from scraper.parser import ThreadsParser
-from scraper.exporter import Exporter
-from scraper.utils.logger import get_logger
+
+from src.scraper.parser import ThreadsParser
+from src.scraper.exporter import Exporter
+from src.scraper.utils.logger import get_logger
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 OUTPUT_DIR = ROOT / "output"
-CONFIG_DIR = ROOT / "src" / "config"
+CONFIG_DIR = ROOT / "config"
 logger = get_logger(__name__)
 def load_settings(config_path: Path) -> Dict[str, Any]:
     with open(config_path, "r", encoding="utf-8") as f:
@@ -59,6 +61,7 @@ def main():
     # Merge CLI overrides into settings
     settings["use_offline"] = args.offline or settings.get("use_offline", False)
     settings["limit"] = args.limit
+    from src.scraper.thread_scraper import ThreadsScraper
     scraper = ThreadsScraper(
         settings=settings,
         config_dir=CONFIG_DIR,
